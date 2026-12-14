@@ -312,8 +312,8 @@ select.inp option{background:#052540}
 .tab svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.8}
 .tab.on{color:#7ff3e6}
 .tab.on svg{filter:drop-shadow(0 0 8px rgba(56,214,240,.8));animation:pop .4s}
-.tab.mid{margin-top:-28px}
-.tab.mid .orb{width:62px;height:62px;border-radius:21px;display:grid;place-items:center;background:linear-gradient(135deg,#22d3c0,#1475b4);color:#01192d;box-shadow:0 14px 30px -8px rgba(31,200,182,.7),0 0 0 6px rgba(1,25,45,.95);transform:rotate(45deg);transition:.3s}
+.tab.mid{margin-top:-44px}
+.tab.mid .orb{width:54px;height:54px;border-radius:18px;margin:12px 0 13px;display:grid;place-items:center;background:linear-gradient(135deg,#22d3c0,#1475b4);color:#01192d;box-shadow:0 14px 30px -8px rgba(31,200,182,.7),0 0 0 6px rgba(1,25,45,.95);transform:rotate(45deg);transition:.3s}
 .tab.mid .orb svg{transform:rotate(-45deg);stroke:#fff;width:26px;height:26px;filter:none}
 .tab.mid.on .orb{transform:rotate(225deg)}
 
@@ -420,3 +420,7 @@ select.inp option{background:#052540}
 .mut2{color:var(--mut2,#6f879b)}
 .mob-only{display:none}
 @media (max-width:860px){.mob-only{display:grid}}
+.darktiles{filter:invert(1) hue-rotate(185deg) brightness(.85) contrast(.9) saturate(.6)}
+#map .leaflet-container,#map{background:#0a2238}
+a.btn{text-decoration:none}
+.leaflet-marker-icon .pin{box-sizing:border-box}

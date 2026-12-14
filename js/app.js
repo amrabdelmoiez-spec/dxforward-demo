@@ -161,7 +161,7 @@ const pById = (id) => PEOPLE.find((p) => p.id === id);
 const tr = (s) => TRACKS[s.tr] || TRACKS.main;
 const fmtN = (n) => n.toLocaleString('en-US');
 const ini = (name) => name.split(' ').filter(Boolean).slice(0, 2).map((w) => w[0]).join('');
-const avatar = (p, size = 46) => (p.img ? `<img src="${p.img}" alt="" loading="lazy" style="width:${size}px;height:${size}px">` : `<div class="ini" style="width:${size}px;height:${size}px">${esc(p.ini || ini(L(p.n)))}</div>`);
+const avatar = (p, size = 46) => (p.img ? `<img src="${p.img}" alt="" loading="lazy" style="width:${size}px;height:${size}px;border-radius:${Math.round(size * 0.32)}px;object-fit:cover;flex:none">` : `<div class="ini" style="width:${size}px;height:${size}px;flex:none">${esc(ini(L(p.n)))}</div>`);
 const isNow = (s) => s.id === 's2' || s.id === 's4';
 const sampleTag = (k = 'demo') => `<span class="sample">${esc(t(k))}</span>`;
 
@@ -199,7 +199,7 @@ function landing() {
     <div class="ph" style="background-image:url('${EVENT.hero}')"></div><div class="shade"></div>
     <button class="lang" data-act="lang">${ar() ? 'English' : 'العربية'}</button>
     <div class="in">
-      <div class="sweep logo-big"><img src="img/dx-logo-600.png" alt="DX Forward Jordan 2027"></div>
+      <div class="sweep logo-big"><img src="img/dx-logo-600.png?v=2" alt="DX Forward Jordan 2027"></div>
       <div style="text-align:center"><span class="eyebrow">${esc(L(EVENT.tag))}</span></div>
       <h1>${ar() ? 'من الفكرة <b>إلى التنفيذ</b>' : 'From Idea <b>to Execution</b>'}</h1>
       <p class="mut" style="text-align:center;margin:0">${esc(t('appFor'))}</p>
@@ -243,7 +243,7 @@ function home() {
     </div>
     <div class="in">
       <div class="hello">${me ? (ar() ? 'مرحباً ' : 'Hi ') + esc(me) + ' 👋' : esc(t('hi'))}</div>
-      <img class="lg sweep" src="img/dx-logo-600.png" alt="DX Forward Jordan 2027">
+      <img class="lg sweep" src="img/dx-logo-600.png?v=2" alt="DX Forward Jordan 2027">
       <div class="row small" style="gap:14px;color:#cfe3f1">${ic('cal')} ${esc(L(EVENT.date))}</div>
       <div class="row small" style="gap:14px;color:#cfe3f1;margin-top:2px">${ic('pin')} ${esc(L(EVENT.venue))} · ${esc(L(EVENT.city))}</div>
       <div class="cd" id="cd">${['days', 'hrs', 'mins', 'secs'].map((k) => `<div><b data-k="${k}">00</b><span>${t(k)}</span></div>`).join('')}</div>
@@ -295,7 +295,7 @@ function agenda() {
   return `<header class="top"><h2>${t('agenda')}</h2>${sampleTag('times')}</header>
   <div class="pad">
     <div class="card daybar"><div class="dd"><small>${ar() ? 'نيسان' : 'APR'}</small><b>10</b></div>
-      <div class="grow"><b>${esc(L(EVENT.date))}</b><div class="small mut">${esc(L(EVENT.venue))} · 08:00 – 16:00</div></div></div>
+      <div class="grow"><b>${esc(L(EVENT.date))}</b><div class="small mut">${esc(L(EVENT.venue))} · <bdi dir="ltr">08:00 – 16:00</bdi></div></div></div>
     <div class="seg">${[['all', 'all'], ['mine', 'mine']].map(([k, l]) => `<button class="${f === k ? 'on' : ''}" data-act="agf" data-v="${k}">${t(l)}${k === 'mine' ? ` (${st.saved.length})` : ''}</button>`).join('')}</div>
     <div class="chips" style="margin-bottom:14px">${[['all', t('all')], ['A', L(ROOMS.A)], ['B', L(ROOMS.B)]].map(([k, l]) => `<button class="chip ${st.agendaRoom === k ? 'on' : ''}" data-act="agr" data-v="${k}">${esc(l)}</button>`).join('')}</div>
     ${list.length ? `<div class="tl">${Object.entries(groups).map(([tm, ss], gi) => `<div class="slot ${ss.some(isNow) ? 'now' : ''}" style="animation-delay:${gi * 50}ms">
@@ -304,7 +304,7 @@ function agenda() {
   </div>`;
 }
 function sessRow(s) {
-  if (s.tr === 'break') return `<button class="brk" data-act="sess" data-v="${s.id}" style="width:100%;margin-bottom:8px">${ic('clock')}<span class="grow" style="text-align:start">${esc(L(s.t))}</span><span class="tiny">${s.time}–${s.end}</span></button>`;
+  if (s.tr === 'break') return `<button class="brk" data-act="sess" data-v="${s.id}" style="width:100%;margin-bottom:8px">${ic('clock')}<span class="grow" style="text-align:start">${esc(L(s.t))}</span><span class="tiny"><bdi dir="ltr">${s.time}–${s.end}</bdi></span></button>`;
   const on = st.saved.includes(s.id);
   const sps = (s.sp || []).map(spById);
   return `<div class="card sess" style="--c:${tr(s).c}">
@@ -312,7 +312,7 @@ function sessRow(s) {
     <button class="grow" style="text-align:start" data-act="sess" data-v="${s.id}">
       <div class="row" style="gap:6px;flex-wrap:wrap">${s.n ? `<span class="tag" style="--c:${tr(s).c}"><i></i>${t('session')} ${s.n}</span>` : ''}<span class="tiny mut">${esc(L(tr(s)))}</span></div>
       <h4>${esc(L(s.t))}</h4>
-      <div class="meta">${ic('pin')}${esc(L(ROOMS[s.room]))} · ${s.time}–${s.end}${sps.length ? `<span class="avs">${sps.map((p) => `<img src="${p.img}" alt="">`).join('')}</span>` : ''}</div>
+      <div class="meta">${ic('pin')}${esc(L(ROOMS[s.room]))} · <bdi dir="ltr">${s.time}–${s.end}</bdi>${sps.length ? `<span class="avs">${sps.map((p) => `<img src="${p.img}" alt="">`).join('')}</span>` : ''}</div>
     </button>
     <button class="star ${on ? 'on' : ''}" data-act="save" data-v="${s.id}" aria-label="save">${ic('star')}</button>
   </div>`;
@@ -333,7 +333,7 @@ function badge() {
   return `<header class="top"><h2>${t('badge')}</h2><button class="icb" data-act="toast" data-v="share">${ic('share')}</button></header>
   <div class="pad"><div class="badgewrap"><div class="ebadge" id="tilt">
     <div class="holo"></div><div class="lanyard"></div>
-    <div class="bh"><div class="row" style="justify-content:space-between"><img class="lg" src="img/dx-logo-600.png" alt=""><span class="access">${t('attendeeL')}</span></div></div>
+    <div class="bh"><div class="row" style="justify-content:space-between"><img class="lg" src="img/dx-logo-600.png?v=2" alt=""><span class="access">${t('attendeeL')}</span></div></div>
     <div class="who"><div class="ini">${esc(ini(tk.name))}</div><div class="grow"><b style="font-size:18px">${esc(tk.name)}</b><div class="small mut">${esc(tk.title)} · ${esc(tk.org)}</div></div></div>
     <div class="qrbox"><div id="qrcode"></div></div>
     <div class="small mut" style="text-align:center;margin-top:10px">${t('showQR')}</div>
@@ -372,7 +372,7 @@ function register() {
       <button class="btn full" data-act="reg1" style="margin-top:6px">${t('next')} ${ic('back', ar() ? '' : 'flip')}</button>`;
   } else if (s === 2) {
     b = `<div class="eyebrow">${t('step2')}</div>
-      ${[['card', 'VISA', 'card'], ['apple', '', 'apple'], ['google', 'G', 'google']].map(([k, logo, l]) => `<button class="pay ${reg.pay === k ? 'on' : ''}" data-act="rpay" data-v="${k}"><span class="pi">${k === 'apple' ? '' : logo}</span><span class="grow">${t(l)}</span><span class="radio"></span></button>`).join('')}
+      ${[['card', 'VISA', 'card'], ['apple', '', 'apple'], ['google', 'G', 'google']].map(([k, logo, l]) => `<button class="pay ${reg.pay === k ? 'on' : ''}" data-act="rpay" data-v="${k}"><span class="pi">${k === 'apple' ? '<b style="font-size:11px">Pay</b>' : logo}</span><span class="grow">${t(l)}</span><span class="radio"></span></button>`).join('')}
       ${reg.pay === 'card' ? `<div class="card" style="padding:14px;margin-bottom:12px"><label class="fld"><span>${ar() ? 'رقم البطاقة' : 'Card number'}</span><input class="inp lat" value="4242 4242 4242 4242" dir="ltr"></label><div class="row"><input class="inp lat grow" value="12/29" dir="ltr"><input class="inp lat grow" value="•••" dir="ltr"></div></div>` : ''}
       <div class="sum"><div class="row"><span>${t('ticketPrice')}</span><b class="lat">${EVENT.ticket}.00 ${L(EVENT.currency)}</b></div>
       <div class="row mut"><span>${t('fees')}</span><span class="lat">0.00</span></div>
@@ -529,7 +529,7 @@ function sessSheet(id) {
   sheet(`${s.img ? `<div class="cov"><img src="${s.img}" alt=""></div>` : '<div class="grab"></div>'}<button class="x" data-act="closesheet">${ic('x')}</button>
     <div class="pad">${s.n ? `<span class="tag" style="--c:${tr(s).c}"><i></i>${t('session')} ${s.n} · ${esc(L(tr(s)))}</span>` : ''}
     <h3>${esc(L(s.t))}</h3>
-    <div class="kv"><div><small>${t('time')}</small><b class="lat">${s.time} – ${s.end}</b></div><div><small>${t('room')}</small><b>${esc(L(ROOMS[s.room]))}</b></div></div>
+    <div class="kv"><div><small>${t('time')}</small><b class="lat"><bdi dir="ltr">${s.time} – ${s.end}</bdi></b></div><div><small>${t('room')}</small><b>${esc(L(ROOMS[s.room]))}</b></div></div>
     <div class="small" style="color:#cfe0ec">${esc(L(s.d))}</div>
     ${spo ? `<div class="row small" style="margin-top:12px"><span class="mut">${t('sponsoredBy')}</span><span class="slogo" style="height:34px;min-width:0;font-size:13px;--c1:${spo.c1};--c2:${spo.c2}"><span>${spo.n}</span></span>${sampleTag('demo')}</div>` : ''}
     ${sps.length ? `<div class="sec"><h3>${t('speakers')}</h3>${sampleTag('sampleSp')}</div>${sps.map((p) => `<button class="prow" style="width:100%;text-align:start" data-act="spk" data-v="${p.id}"><img src="${p.img}" alt=""><div class="grow"><b>${esc(L(p.n))}</b><div class="small mut">${esc(L(p.t))} · ${esc(L(p.o))}</div></div></button>`).join('')}` : ''}
@@ -590,7 +590,7 @@ function admin() {
   const v = st.aview;
   const view = { dash: aDash, regs: aRegs, checkin: aCheck, agendaM: aAgenda, spkM: aSpk, spoM: aSpo, push: aPush, liveM: aLive }[v]();
   return `<div class="bgfx"><div class="au a1"></div><div class="au a2"></div><div class="grid"></div></div>
-  <div class="adm"><aside class="side"><img class="lg" src="img/dx-logo-600.png" alt="">
+  <div class="adm"><aside class="side"><img class="lg" src="img/dx-logo-600.png?v=2" alt="">
     ${NAV.map(([k, i]) => `<button class="navi ${v === k ? 'on' : ''}" data-act="av" data-v="${k}">${ic(i)}${t(k)}${k === 'liveM' ? `<span class="cnt">${st.modQs.filter((q) => q.s === 'new').length}</span>` : ''}</button>`).join('')}
     <div style="flex:1"></div>
     <button class="navi" data-act="role" data-v="att">${ic('phone')}${t('appPrev')}</button>
@@ -889,8 +889,8 @@ function cleanupMap() { if (map) { try { map.remove(); } catch (e) {} map = null
 function initMap() {
   const LF = window.L; if (!LF || !LF.map) return;
   map = LF.map('map', { zoomControl: false, attributionControl: true }).setView([EVENT.lat, EVENT.lng], 15);
-  LF.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', { attribution: '© OpenStreetMap © CARTO', maxZoom: 19 }).addTo(map);
-  LF.marker([EVENT.lat, EVENT.lng], { icon: LF.divIcon({ className: '', html: '<div class="pin"><img src="img/icon-192.png" style="border-radius:50%"></div>', iconSize: [44, 44], iconAnchor: [22, 44] }) }).addTo(map);
+  LF.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OpenStreetMap', maxZoom: 19, className: 'darktiles' }).addTo(map);
+  LF.marker([EVENT.lat, EVENT.lng], { icon: LF.divIcon({ className: '', html: '<div class="pin" style="width:44px;height:44px"><img src="img/icon-192.png" style="width:30px;height:30px;border-radius:50%;transform:rotate(45deg)"></div>', iconSize: [44, 44], iconAnchor: [22, 50] }) }).addTo(map);
   LF.circle([EVENT.lat, EVENT.lng], { radius: 260, color: '#1fc8b6', weight: 1, fillOpacity: 0.12 }).addTo(map);
 }
 function startTimers() {

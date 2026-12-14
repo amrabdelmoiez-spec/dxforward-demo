@@ -38,9 +38,9 @@ const st = {
   regFilter: 'all', regQ: '',
   sentPush: [{ t: { ar: 'مرحباً بكم في الملتقى', en: 'Welcome to the forum' }, a: 'all', n: 287, at: '08:00' }],
   modQs: [
-    { id: 'm1', who: 'رزان الكردي / Razan Kurdi', q: { ar: 'هل ستتوفر الشرائح بعد الجلسة؟', en: 'Will the slides be shared after the session?' }, s: 'new' },
-    { id: 'm2', who: 'أنس الحياري / Anas Hiyari', q: { ar: 'ما الميزانية المناسبة لأول مشروع ذكاء اصطناعي في شركة متوسطة؟', en: 'What budget suits a first AI project in a mid-size company?' }, s: 'new' },
-    ...QNA.map((q) => ({ id: q.id, who: q.who.ar + ' / ' + q.who.en, q: q.q, s: 'ok', v: q.v })),
+    { id: 'm1', who: { ar: 'رزان الكردي', en: 'Razan Kurdi' }, q: { ar: 'هل ستتوفر الشرائح بعد الجلسة؟', en: 'Will the slides be shared after the session?' }, s: 'new' },
+    { id: 'm2', who: { ar: 'أنس الحياري', en: 'Anas Hiyari' }, q: { ar: 'ما الميزانية المناسبة لأول مشروع ذكاء اصطناعي في شركة متوسطة؟', en: 'What budget suits a first AI project in a mid-size company?' }, s: 'new' },
+    ...QNA.map((q) => ({ id: q.id, who: q.who, q: q.q, s: 'ok', v: q.v })),
   ],
   pollLive: false, pollRes: POLL.o.map((o) => o.v),
   sessPub: {},
@@ -199,7 +199,7 @@ function landing() {
     <div class="ph" style="background-image:url('${EVENT.hero}')"></div><div class="shade"></div>
     <button class="lang" data-act="lang">${ar() ? 'English' : 'العربية'}</button>
     <div class="in">
-      <div class="sweep logo-big"><img src="img/dx-logo-600.png?v=3" alt="DX Forward Jordan 2027"></div>
+      <div class="sweep logo-big"><img src="img/dx-logo-600.png?v=4" alt="DX Forward Jordan 2027"></div>
       <div style="text-align:center"><span class="eyebrow">${esc(L(EVENT.tag))}</span></div>
       <h1>${ar() ? 'من الفكرة <b>إلى التنفيذ</b>' : 'From Idea <b>to Execution</b>'}</h1>
       <p class="mut" style="text-align:center;margin:0">${esc(t('appFor'))}</p>
@@ -243,7 +243,7 @@ function home() {
     </div>
     <div class="in">
       <div class="hello">${me ? (ar() ? 'مرحباً ' : 'Hi ') + esc(me) + ' 👋' : esc(t('hi'))}</div>
-      <img class="lg sweep" src="img/dx-logo-600.png?v=3" alt="DX Forward Jordan 2027">
+      <img class="lg sweep" src="img/dx-logo-600.png?v=4" alt="DX Forward Jordan 2027">
       <div class="row small" style="gap:14px;color:#cfe3f1">${ic('cal')} ${esc(L(EVENT.date))}</div>
       <div class="row small" style="gap:14px;color:#cfe3f1;margin-top:2px">${ic('pin')} ${esc(L(EVENT.venue))} · ${esc(L(EVENT.city))}</div>
       <div class="cd" id="cd">${['days', 'hrs', 'mins', 'secs'].map((k) => `<div><b data-k="${k}">00</b><span>${t(k)}</span></div>`).join('')}</div>
@@ -333,7 +333,7 @@ function badge() {
   return `<header class="top"><h2>${t('badge')}</h2><button class="icb" data-act="toast" data-v="share">${ic('share')}</button></header>
   <div class="pad"><div class="badgewrap"><div class="ebadge" id="tilt">
     <div class="holo"></div><div class="lanyard"></div>
-    <div class="bh"><div class="row" style="justify-content:space-between"><img class="lg" src="img/dx-logo-600.png?v=3" alt=""><span class="access">${t('attendeeL')}</span></div></div>
+    <div class="bh"><div class="row" style="justify-content:space-between"><img class="lg" src="img/dx-logo-600.png?v=4" alt=""><span class="access">${t('attendeeL')}</span></div></div>
     <div class="who"><div class="ini">${esc(ini(tk.name))}</div><div class="grow"><b style="font-size:18px">${esc(tk.name)}</b><div class="small mut">${esc(tk.title)} · ${esc(tk.org)}</div></div></div>
     <div class="qrbox"><div id="qrcode"></div></div>
     <div class="small mut" style="text-align:center;margin-top:10px">${t('showQR')}</div>
@@ -590,7 +590,7 @@ function admin() {
   const v = st.aview;
   const view = { dash: aDash, regs: aRegs, checkin: aCheck, agendaM: aAgenda, spkM: aSpk, spoM: aSpo, push: aPush, liveM: aLive }[v]();
   return `<div class="bgfx"><div class="au a1"></div><div class="au a2"></div><div class="grid"></div></div>
-  <div class="adm"><aside class="side"><img class="lg" src="img/dx-logo-600.png?v=3" alt="">
+  <div class="adm"><aside class="side"><img class="lg" src="img/dx-logo-600.png?v=4" alt="">
     ${NAV.map(([k, i]) => `<button class="navi ${v === k ? 'on' : ''}" data-act="av" data-v="${k}">${ic(i)}${t(k)}${k === 'liveM' ? `<span class="cnt">${st.modQs.filter((q) => q.s === 'new').length}</span>` : ''}</button>`).join('')}
     <div style="flex:1"></div>
     <button class="navi" data-act="role" data-v="att">${ic('phone')}${t('appPrev')}</button>
@@ -661,7 +661,7 @@ function aCheck() {
       <button class="btn full" style="margin-top:14px" data-act="doscan" id="scanbtn">${ic('scan')} ${t('scanNext')}</button>
       <div id="scanres"></div></div>
     <div class="col" style="gap:14px">
-      <div class="card kpi panel" style="--c:#1fc8b6"><span class="glow"></span><small>${t('checkedIn')}</small><b id="chkn" class="lat">${st.checked}</b><div class="prog" style="height:10px"><i id="chkbar" style="width:${st.checked / 287 * 100}%"></i></div><div class="dl">${st.checked} / 287</div></div>
+      <div class="card kpi panel" style="--c:#1fc8b6"><span class="glow"></span><small>${t('checkedIn')}</small><b id="chkn" class="lat">${st.checked}</b><div class="prog" style="height:10px"><i id="chkbar" style="width:${st.checked / 287 * 100}%"></i></div><div class="dl"><bdi dir="ltr" id="chkdl">${st.checked} / 287</bdi></div></div>
       <div class="card panel"><h3>${t('manual')}</h3><input class="inp" placeholder="${t('search')}" data-act="none" style="height:44px">
         ${st.regs.filter((r) => !r.in).slice(0, 4).map((r) => `<div class="prow"><div class="ini" style="width:36px;height:36px;font-size:12px">${esc(ini(L(r.n)))}</div><div class="grow small"><b>${esc(L(r.n))}</b><div class="tiny mut lat">${r.id}</div></div><button class="btn sm" data-act="manin" data-v="${r.id}">${ic('check')}</button></div>`).join('')}</div>
     </div></div>`;
@@ -674,7 +674,7 @@ function doScan() {
   setTimeout(() => {
     sc.classList.add('ok'); buzz();
     r.in = true; r.at = new Date().toTimeString().slice(0, 5); st.checked++;
-    $('#chkn').textContent = st.checked; $('#chkbar').style.width = (st.checked / 287 * 100) + '%';
+    $('#chkn').textContent = st.checked; $('#chkbar').style.width = (st.checked / 287 * 100) + '%'; $('#chkdl').textContent = st.checked + ' / 287';
     $('#scanres').innerHTML = `<div class="card scanres"><div class="ini" style="width:50px;height:50px">${esc(ini(L(r.n)))}</div><div class="grow"><div class="small" style="color:var(--green);font-weight:700">✓ ${t('welcomeIn')}</div><b>${esc(L(r.n))}</b><div class="tiny mut">${esc(L(r.o))} · <span class="lat">${r.id}</span></div></div><button class="btn sm ghost" data-act="toast" data-v="print">${ic('ticket')}</button></div>`;
     $('#scanbtn').innerHTML = `${ic('scan')} ${t('scanNext')}`;
     setTimeout(() => { sc.classList.remove('has', 'ok'); delete sc.dataset.busy; }, 1200);
@@ -683,7 +683,7 @@ function doScan() {
 function aAgenda() {
   return ahead(t('agendaM'), `<button class="btn sm" data-act="addsess">${ic('plus')} ${t('addSess')}</button>`) + `
   <div class="card panel" style="padding:6px 0">${SESSIONS.map((s) => `<div class="editrow"><span class="lat" style="font-weight:700;color:var(--teal)">${s.time}</span>
-    <div style="min-width:0"><div class="ell" style="font-weight:600;font-size:14px">${s.n ? s.n + ' · ' : ''}${esc(L(s.t))}</div><div class="tiny mut">${esc(L(ROOMS[s.room]))} · ${(s.sp || []).length} ${t('speakers')}</div></div>
+    <div style="min-width:0"><div class="ell" style="font-weight:600;font-size:14px">${s.n ? s.n + ' · ' : ''}${esc(L(s.t))}</div><div class="tiny mut">${esc(L(ROOMS[s.room]))}${(s.sp || []).length ? ' · ' + t('speakers') + ': ' + s.sp.length : ''}</div></div>
     <div class="row"><button class="sw ${st.sessPub[s.id] !== false ? 'on' : ''}" data-act="pub" data-v="${s.id}" title="${t('publish')}"></button><button class="icb" data-act="editsess" data-v="${s.id}">${ic('edit')}</button></div></div>`).join('')}</div>`;
 }
 function sessForm(id) {
@@ -724,10 +724,10 @@ function aPush() {
 function aLive() {
   const tot = st.pollRes.reduce((a, b) => a + b, 0);
   return ahead(t('liveM'), `<span class="onair"><i></i>${esc(L(sById('s2').t)).slice(0, 40)}…</span>`) + `<div class="g2" style="margin-top:0">
-    <div class="card panel"><h3>${t('incoming')}</h3>${st.modQs.filter((q) => q.s !== 'hid').map((q) => `<div class="mod" style="animation:up .4s both"><div class="grow"><div style="font-weight:600;font-size:14px">${esc(L(q.q))}</div><div class="tiny mut">${esc(q.who)}${q.v ? ` · ▲ ${q.v}` : ''}</div></div>
+    <div class="card panel"><h3>${t('incoming')}</h3>${st.modQs.filter((q) => q.s !== 'hid').map((q) => `<div class="mod" style="animation:up .4s both"><div class="grow"><div style="font-weight:600;font-size:14px">${esc(L(q.q))}</div><div class="tiny mut">${esc(L(q.who))}${q.v ? ` · ▲ ${q.v}` : ''}</div></div>
       ${q.s === 'new' ? `<button class="btn sm" data-act="modok" data-v="${q.id}">${ic('check')}</button><button class="btn sm ghost" data-act="modhide" data-v="${q.id}">${ic('x')}</button>` : `<span class="st ok">${t('approve')}</span><button class="btn sm ghost" data-act="toast" data-v="onscreen" title="${t('onScreen')}">${ic('eye')}</button>`}</div>`).join('')}</div>
     <div class="card panel"><h3>${t('polls')} ${st.pollLive ? '<span class="onair"><i></i>LIVE</span>' : ''}</h3><div class="small" style="margin-bottom:12px;font-weight:600">${esc(L(POLL.q))}</div>
-      ${POLL.o.map((o, i) => { const pc = Math.round(st.pollRes[i] / tot * 100); return `<div class="pollopt"><span class="fill" data-w="${pc}"></span><span>${esc(L(o))}</span><span class="lat">${pc}% · ${st.pollRes[i]}</span></div>`; }).join('')}
+      ${POLL.o.map((o, i) => { const pc = Math.round(st.pollRes[i] / tot * 100); return `<div class="pollopt"><span class="fill" data-w="${pc}"></span><span>${esc(L(o))}</span><span class="lat"><bdi dir="ltr">${pc}%</bdi> <small class="mut">(${st.pollRes[i]})</small></span></div>`; }).join('')}
       <button class="btn full ${st.pollLive ? 'danger' : ''}" data-act="polltog">${st.pollLive ? t('stopPoll') : t('launchPoll')}</button></div></div>`;
 }
 
@@ -855,7 +855,7 @@ function confetti() {
 function countUps() {
   $$('[data-count]').forEach((el) => {
     if (el.dataset.done) return; el.dataset.done = 1; const end = +el.dataset.count; const t0 = performance.now();
-    (function step(n) { const p = Math.min(1, (n - t0) / 1300); const e = 1 - Math.pow(1 - p, 3); el.textContent = fmtN(Math.round(end * e)); if (p < 1) requestAnimationFrame(step); })(t0);
+    (function step(n) { const p = Math.max(0, Math.min(1, (n - t0) / 1300)); const e = 1 - Math.pow(1 - p, 3); el.textContent = fmtN(Math.round(end * e)); if (p < 1) requestAnimationFrame(step); })(t0);
   });
 }
 let cdTimer = null;

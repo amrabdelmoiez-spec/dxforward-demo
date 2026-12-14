@@ -160,7 +160,7 @@ const spById = (id) => SPEAKERS.find((s) => s.id === id);
 const pById = (id) => PEOPLE.find((p) => p.id === id);
 const tr = (s) => TRACKS[s.tr] || TRACKS.main;
 const fmtN = (n) => n.toLocaleString('en-US');
-const ini = (name) => name.split(' ').filter(Boolean).slice(0, 2).map((w) => w[0]).join('');
+const ini = (name) => name.replace(/^(د\.|م\.|Dr\.|Eng\.)\s*/, '').split(' ').filter(Boolean).slice(0, 2).map((w) => (/^ال./.test(w) ? w[2] : w[0])).join(ar() && /[\u0600-\u06FF]/.test(name) ? ' ' : '');
 const avatar = (p, size = 46) => (p.img ? `<img src="${p.img}" alt="" loading="lazy" style="width:${size}px;height:${size}px;border-radius:${Math.round(size * 0.32)}px;object-fit:cover;flex:none">` : `<div class="ini" style="width:${size}px;height:${size}px;flex:none">${esc(ini(L(p.n)))}</div>`);
 const isNow = (s) => s.id === 's2' || s.id === 's4';
 const sampleTag = (k = 'demo') => `<span class="sample">${esc(t(k))}</span>`;
@@ -199,7 +199,7 @@ function landing() {
     <div class="ph" style="background-image:url('${EVENT.hero}')"></div><div class="shade"></div>
     <button class="lang" data-act="lang">${ar() ? 'English' : 'العربية'}</button>
     <div class="in">
-      <div class="sweep logo-big"><img src="img/dx-logo-600.png?v=2" alt="DX Forward Jordan 2027"></div>
+      <div class="sweep logo-big"><img src="img/dx-logo-600.png?v=3" alt="DX Forward Jordan 2027"></div>
       <div style="text-align:center"><span class="eyebrow">${esc(L(EVENT.tag))}</span></div>
       <h1>${ar() ? 'من الفكرة <b>إلى التنفيذ</b>' : 'From Idea <b>to Execution</b>'}</h1>
       <p class="mut" style="text-align:center;margin:0">${esc(t('appFor'))}</p>
@@ -243,7 +243,7 @@ function home() {
     </div>
     <div class="in">
       <div class="hello">${me ? (ar() ? 'مرحباً ' : 'Hi ') + esc(me) + ' 👋' : esc(t('hi'))}</div>
-      <img class="lg sweep" src="img/dx-logo-600.png?v=2" alt="DX Forward Jordan 2027">
+      <img class="lg sweep" src="img/dx-logo-600.png?v=3" alt="DX Forward Jordan 2027">
       <div class="row small" style="gap:14px;color:#cfe3f1">${ic('cal')} ${esc(L(EVENT.date))}</div>
       <div class="row small" style="gap:14px;color:#cfe3f1;margin-top:2px">${ic('pin')} ${esc(L(EVENT.venue))} · ${esc(L(EVENT.city))}</div>
       <div class="cd" id="cd">${['days', 'hrs', 'mins', 'secs'].map((k) => `<div><b data-k="${k}">00</b><span>${t(k)}</span></div>`).join('')}</div>
@@ -333,7 +333,7 @@ function badge() {
   return `<header class="top"><h2>${t('badge')}</h2><button class="icb" data-act="toast" data-v="share">${ic('share')}</button></header>
   <div class="pad"><div class="badgewrap"><div class="ebadge" id="tilt">
     <div class="holo"></div><div class="lanyard"></div>
-    <div class="bh"><div class="row" style="justify-content:space-between"><img class="lg" src="img/dx-logo-600.png?v=2" alt=""><span class="access">${t('attendeeL')}</span></div></div>
+    <div class="bh"><div class="row" style="justify-content:space-between"><img class="lg" src="img/dx-logo-600.png?v=3" alt=""><span class="access">${t('attendeeL')}</span></div></div>
     <div class="who"><div class="ini">${esc(ini(tk.name))}</div><div class="grow"><b style="font-size:18px">${esc(tk.name)}</b><div class="small mut">${esc(tk.title)} · ${esc(tk.org)}</div></div></div>
     <div class="qrbox"><div id="qrcode"></div></div>
     <div class="small mut" style="text-align:center;margin-top:10px">${t('showQR')}</div>
@@ -590,7 +590,7 @@ function admin() {
   const v = st.aview;
   const view = { dash: aDash, regs: aRegs, checkin: aCheck, agendaM: aAgenda, spkM: aSpk, spoM: aSpo, push: aPush, liveM: aLive }[v]();
   return `<div class="bgfx"><div class="au a1"></div><div class="au a2"></div><div class="grid"></div></div>
-  <div class="adm"><aside class="side"><img class="lg" src="img/dx-logo-600.png?v=2" alt="">
+  <div class="adm"><aside class="side"><img class="lg" src="img/dx-logo-600.png?v=3" alt="">
     ${NAV.map(([k, i]) => `<button class="navi ${v === k ? 'on' : ''}" data-act="av" data-v="${k}">${ic(i)}${t(k)}${k === 'liveM' ? `<span class="cnt">${st.modQs.filter((q) => q.s === 'new').length}</span>` : ''}</button>`).join('')}
     <div style="flex:1"></div>
     <button class="navi" data-act="role" data-v="att">${ic('phone')}${t('appPrev')}</button>
@@ -619,7 +619,7 @@ function aDash() {
       <svg viewBox="0 -10 ${W} ${H + 30}"><defs><linearGradient id="lg1" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#1fc8b6" stop-opacity=".45"/><stop offset="1" stop-color="#1fc8b6" stop-opacity="0"/></linearGradient><linearGradient id="lg2" x1="0" x2="1"><stop offset="0" stop-color="#1fc8b6"/><stop offset="1" stop-color="#38d6f0"/></linearGradient></defs>
       ${[0, 1, 2, 3].map((i) => `<line x1="0" x2="${W}" y1="${i * H / 3}" y2="${i * H / 3}" stroke="rgba(255,255,255,.06)"/>`).join('')}
       <path d="${path} L${W} ${H} L0 ${H}Z" fill="url(#lg1)" style="animation:fade 1.5s"/>
-      <path class="ln" d="${path}" fill="none" stroke="url(#lg2)" stroke-width="3" stroke-linecap="round" style="filter:drop-shadow(0 0 6px #38d6f0)"/>
+      <path class="ln" pathLength="1" d="${path}" fill="none" stroke="url(#lg2)" stroke-width="3" stroke-linecap="round" style="filter:drop-shadow(0 0 6px #38d6f0)"/>
       <circle cx="${pts[pts.length - 1][0]}" cy="${pts[pts.length - 1][1]}" r="6" fill="#38d6f0" stroke="#fff" stroke-width="2"><animate attributeName="r" values="5;8;5" dur="1.6s" repeatCount="indefinite"/></circle></svg></div>
     <div class="card panel"><h3>${t('bySector')}</h3><div class="donut"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="14"/>
       ${secs.map(([k, v, c]) => { const len = C * v / 100; const off = -acc; acc += len; return `<circle class="seg" cx="60" cy="60" r="52" fill="none" stroke="${c}" stroke-width="14" stroke-dasharray="0 ${C}" data-d="${len - 2} ${C - len + 2}" stroke-dashoffset="${off}" transform="rotate(-90 60 60)"/>`; }).join('')}

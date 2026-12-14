@@ -361,7 +361,7 @@ select.inp option{background:#052540}
 .panel{padding:18px}
 .panel h3{margin:0 0 12px;font-size:15px;display:flex;align-items:center;justify-content:space-between;gap:8px}
 .chart svg{width:100%;height:auto;overflow:visible}
-.chart .ln{stroke-dasharray:1200;stroke-dashoffset:1200;animation:dash 1.8s .2s forwards}
+.chart .ln{stroke-dasharray:1;stroke-dashoffset:1;animation:dash 1.8s .2s forwards}
 @keyframes dash{to{stroke-dashoffset:0}}
 .donut{display:flex;align-items:center;gap:16px}
 .donut svg{width:150px;height:150px;flex:none}
@@ -424,3 +424,4 @@ select.inp option{background:#052540}
 #map .leaflet-container,#map{background:#0a2238}
 a.btn{text-decoration:none}
 .leaflet-marker-icon .pin{box-sizing:border-box}
+.mbar .tab{white-space:nowrap;font-size:10px;width:auto;min-width:56px}
